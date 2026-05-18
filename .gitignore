@@ -2,19 +2,21 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
 *.egg-info/
 .eggs/
 dist/
 build/
 .venv/
 venv/
-venv/
 env/
+.env
+.envrc
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Dados e artefatos (TFDS cache, modelos treinados)
+# Dados e artefatos (dataset, modelos treinados, runs)
 data/*
 !data/.gitkeep
 models/*
@@ -26,10 +28,16 @@ results/*
 experiments/*
 !experiments/.gitkeep
 
-# TensorFlow / TFDS
+# Logs e caches
 *.log
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
 
 # IDE
 .idea/
 .vscode/
 *.swp
+tempCodeRunnerFile.py
