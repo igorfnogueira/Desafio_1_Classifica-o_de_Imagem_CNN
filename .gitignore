@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dados e artefatos (TFDS cache, modelos treinados)
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+results/*
+!results/.gitkeep
+experiments/*
+!experiments/.gitkeep
+
+# TensorFlow / TFDS
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
