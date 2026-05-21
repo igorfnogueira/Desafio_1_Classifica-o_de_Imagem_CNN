@@ -99,7 +99,10 @@ def show_image_grid(
             pred_name = class_names[int(preds_arr[i])]
             ok = int(labels[i]) == int(preds_arr[i])
             mark = "OK" if ok else "ERRO"
-            ax.set_title(f"{mark}\nT:{true_name}\nP:{pred_name}", fontsize=8)
+            ax.set_title(
+                f"{mark}\nTarget: {true_name}\nPredicted: {pred_name}",
+                fontsize=8,
+            )
         else:
             ax.set_title(f"{true_name}", fontsize=9)
         ax.axis("off")

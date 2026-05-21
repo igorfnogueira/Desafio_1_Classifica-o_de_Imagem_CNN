@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import itertools
-import json
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +15,6 @@ from src.ensemble import ensemble_predict
 from src.gpu_config import configure_gpu
 from src.logging_utils import ResultsLogger, setup_run_logging
 from src.metrics import compute_metrics
-from src.optuna_search import run_optuna_search
 from src.plots import plot_confusion_matrix, plot_leaderboard, plot_overfitting_scatter, plot_training_history
 from src.trainer import ModelTrainer
 from src.tta import predict_with_tta
@@ -85,12 +83,6 @@ class ExperimentRunner:
             except Exception as e:
                 self.logger.exception("Falha em %s: %s", exp_id, e)
         return outputs
-
-    def run_optuna(self, architecture: str = "efficientnet_b0") -> dict:
-        self.logger.info("Iniciando Optuna (%d trials)", self.cfg.optuna_trials)
-        return run_optuna_search(
-            self.cfg, self.train_ds, self.val_ds, self.class_names, self.device, architecture, self.logger
-        )
 
     def _log_result(self, result: dict) -> None:
         record = {
@@ -167,16 +159,7 @@ class ExperimentRunner:
         return out
 
     def run_full_pipeline(self) -> dict[str, Any]:
-        """Grid + Optuna + ranking + melhor modelo."""
+        """Grid search + ranking + melhor modelo."""
         grid_results = self.run_grid()
-        optuna_out = {}
-        if self.cfg.use_optuna:
-            optuna_out = self.run_optuna("custom_cnn")
-            with open(self.run_dir / "optuna_best.json", "w", encoding="utf-8") as f:
-                json.dump({
-                    "best_params": optuna_out.get("best_params"),
-                    "best_value": optuna_out.get("best_value"),
-                }, f, indent=2)
-
         final = self.finalize(grid_results)
-        return {"grid_count": len(grid_results), "optuna": optuna_out, "final": final}
+        return {"grid_count": len(grid_results), "final": final}

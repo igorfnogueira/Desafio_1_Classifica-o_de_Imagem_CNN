@@ -57,7 +57,7 @@ class ExperimentConfig:
     dataset_name: str = "tf_flowers"
     train_ratio: float = 0.8
 
-    # Apenas CNN customizada — hiperparâmetros variam no grid/Optuna
+    # Apenas CNN customizada — hiperparâmetros variam no grid search
     architectures: list[ArchitectureName] = field(default_factory=lambda: ["custom_cnn"])
     cnn_only: bool = True
     training: TrainingConfig = field(default_factory=TrainingConfig)
@@ -67,10 +67,6 @@ class ExperimentConfig:
     learning_rates: list[float] = field(default_factory=lambda: [1e-4, 3e-4, 1e-3])
     batch_sizes: list[int] = field(default_factory=lambda: [16, 32])
     dropouts: list[float] = field(default_factory=lambda: [0.2, 0.4])
-
-    use_optuna: bool = True
-    optuna_trials: int = 30
-    optuna_timeout_minutes: int | None = None
 
     use_tta: bool = True
     tta_passes: int = 5
