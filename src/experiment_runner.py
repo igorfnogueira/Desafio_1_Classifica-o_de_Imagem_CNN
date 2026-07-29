@@ -11,7 +11,6 @@ import torch
 
 from src.config import ExperimentConfig
 from src.dataset import load_flower_dataset
-from src.ensemble import ensemble_predict
 from src.gpu_config import configure_gpu
 from src.logging_utils import ResultsLogger, setup_run_logging
 from src.metrics import compute_metrics

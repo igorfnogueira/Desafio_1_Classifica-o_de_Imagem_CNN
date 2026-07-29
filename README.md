@@ -1,47 +1,39 @@
 # Classificação de Imagens com CNN
 
-Projeto da disciplina de **Visão Computacional**: classificar flores com uma **CNN customizada** em **PyTorch**, usando **GPU (CUDA)**.
+Projeto acadêmico de **Visão Computacional**: classificação de flores (`tf_flowers` / flower_photos) com uma **CNN customizada** em **PyTorch + GPU (CUDA)**.
 
-## Objetivo
+## Resumo
 
-Treinar e comparar configurações de uma rede convolucional (`SimpleCNN`) no dataset **tf_flowers** (flower_photos), com 5 classes e divisão 80% treino / 20% validação.
-
-## Pipeline
-
-1. Download dos dados (`scripts/download_tfds_flowers.py`)
-2. **Grid search** de hiperparâmetros (learning rate, batch size, dropout) — 12 experimentos no modo completo
-3. Treino com augmentation, MixUp, early stopping e mixed precision
-4. Ranking por **F1 macro**, gráficos e exportação do melhor modelo (`best_model.pt`)
-5. Visualização de amostras e erros de classificação
-
-Saídas em `experiments/run_YYYYMMDD_HHMMSS/` (leaderboard, métricas, plots, checkpoints).
+- **5 classes:** daisy, dandelion, roses, sunflowers, tulips  
+- **3.670 imagens**, split 80% treino / 20% validação  
+- **Grid search** de hiperparâmetros (learning rate × batch size × dropout — até 12 experimentos)  
+- Treino com augmentation, MixUp, early stopping e mixed precision  
+- Ranking por **F1 macro**, gráficos, checkpoints e visualização de erros  
+- Melhor resultado registrado: **F1 macro ~69,9%** e acurácia ~71,1%
 
 ## Como executar
 
 ```bash
-# Ambiente (Windows)
 .\scripts\setup_windows.ps1
-
-# Dados
 python scripts/download_tfds_flowers.py
-
-# Notebook principal
 jupyter notebook notebooks/cnn_classificacao_tfds.ipynb
 ```
 
-No notebook, `QUICK_MODE=True` roda um teste rápido; `QUICK_MODE=False` executa o grid completo (~1 h).
-
-Alternativa via CLI: `python scripts/run_auto_experiments.py`
+- `QUICK_MODE=True` — teste rápido  
+- `QUICK_MODE=False` — grid completo (~1 h)  
+- CLI: `python scripts/run_auto_experiments.py`  
+- Entrega em um único arquivo: `notebooks/cnn_classificacao_standalone.ipynb`  
+  (regenerar com `python scripts/build_standalone_nb.py`)
 
 ## Estrutura
 
-| Pasta / arquivo | Descrição |
-|-----------------|-----------|
-| `notebooks/cnn_classificacao_tfds.ipynb` | Entrada principal do projeto |
-| `src/` | Dataset, modelo, treino, grid, métricas, plots e visualização |
-| `experiments/` | Resultados de cada execução |
-| `scripts/` | Download, GPU e automação |
+| Caminho | Função |
+|---------|--------|
+| `notebooks/` | Notebooks principal e standalone |
+| `src/` | Dataset, modelo, treino, métricas e plots |
+| `scripts/` | Setup, download e automação |
+| `experiments/` | Saídas locais de cada run (não versionadas) |
 
 ## Requisitos
 
-Python 3.10+, PyTorch com CUDA, dependências em `requirements.txt`.
+Python 3.10+, PyTorch com CUDA e dependências em `requirements.txt`.

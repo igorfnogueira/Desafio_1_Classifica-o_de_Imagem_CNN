@@ -15,6 +15,7 @@ env/
 
 # Jupyter
 .ipynb_checkpoints/
+*.ipynb_checkpoints/
 
 # Dados e artefatos (dataset, modelos treinados, runs)
 data/*
@@ -41,3 +42,20 @@ htmlcov/
 .vscode/
 *.swp
 tempCodeRunnerFile.py
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Auditoria local (pode conter PII / caminhos)
+AUDITORIA_PORTFOLIO.md
+arquivo.md
+
+# Compactados / dumps acidentais
+*.tgz
+*.tar.gz
+*.zip
+
+# Ambientes alternativos
+.conda/

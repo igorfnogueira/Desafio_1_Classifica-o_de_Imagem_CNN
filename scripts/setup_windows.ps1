@@ -12,7 +12,7 @@ $python = Join-Path $ProjectRoot ".venv\Scripts\python.exe"
 
 & $pip install -U pip
 & $pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
-& $pip install matplotlib scikit-learn pandas numpy jupyter ipykernel
+& $pip install matplotlib seaborn numpy pandas scikit-learn jupyter ipykernel
 
 Write-Host "==> Verificando CUDA..."
 & $python scripts/verify_gpu.py

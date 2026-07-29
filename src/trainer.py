@@ -20,7 +20,7 @@ from src.augmentation import (
 )
 from src.config import ExperimentConfig, TrainingConfig
 from src.dataset import build_dataloader
-from src.metrics import ClassificationMetrics, compute_metrics
+from src.metrics import compute_metrics
 from src.models.factory import build_model, freeze_backbone, unfreeze_backbone
 from src.preprocessing import TransformSubset
 
