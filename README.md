@@ -1,17 +1,19 @@
-# Classificação de Imagens com CNN
+# Image Classification with CNN — Flowers Dataset
 
-Projeto acadêmico de **Visão Computacional**: classificação de flores (`tf_flowers` / flower_photos) com uma **CNN customizada** em **PyTorch + GPU (CUDA)**.
+**Language / Idioma:** English | [Português](README.pt-BR.md)
 
-## Resumo
+Academic **Computer Vision** project: flower image classification (`tf_flowers` / flower_photos) using a **custom CNN** built with **PyTorch + GPU (CUDA)**.
 
-- **5 classes:** daisy, dandelion, roses, sunflowers, tulips  
-- **3.670 imagens**, split 80% treino / 20% validação  
-- **Grid search** de hiperparâmetros (learning rate × batch size × dropout — até 12 experimentos)  
-- Treino com augmentation, MixUp, early stopping e mixed precision  
-- Ranking por **F1 macro**, gráficos, checkpoints e visualização de erros  
-- Melhor resultado registrado: **F1 macro ~69,9%** e acurácia ~71,1%
+## Summary
 
-## Como executar
+- **5 classes:** daisy, dandelion, roses, sunflowers, tulips
+- **3,670 images**, 80% train / 20% validation split
+- **Grid search** over hyperparameters (learning rate × batch size × dropout — up to 12 experiments)
+- Training with augmentation, MixUp, early stopping and mixed precision
+- Ranking by **macro F1**, plots, checkpoints and error visualization
+- Best result recorded: **macro F1 ~69.9%** and accuracy ~71.1%
+
+## How to run
 
 ```bash
 .\scripts\setup_windows.ps1
@@ -19,21 +21,21 @@ python scripts/download_tfds_flowers.py
 jupyter notebook notebooks/cnn_classificacao_tfds.ipynb
 ```
 
-- `QUICK_MODE=True` — teste rápido  
-- `QUICK_MODE=False` — grid completo (~1 h)  
-- CLI: `python scripts/run_auto_experiments.py`  
-- Entrega em um único arquivo: `notebooks/cnn_classificacao_standalone.ipynb`  
-  (regenerar com `python scripts/build_standalone_nb.py`)
+- `QUICK_MODE=True` — quick smoke test
+- `QUICK_MODE=False` — full grid (~1 h)
+- CLI: `python scripts/run_auto_experiments.py`
+- Single-file submission: `notebooks/cnn_classificacao_standalone.ipynb`
+  (regenerate with `python scripts/build_standalone_nb.py`)
 
-## Estrutura
+## Structure
 
-| Caminho | Função |
-|---------|--------|
-| `notebooks/` | Notebooks principal e standalone |
-| `src/` | Dataset, modelo, treino, métricas e plots |
-| `scripts/` | Setup, download e automação |
-| `experiments/` | Saídas locais de cada run (não versionadas) |
+| Path | Purpose |
+|------|---------|
+| `notebooks/` | Main and standalone notebooks |
+| `src/` | Dataset, model, training, metrics and plots |
+| `scripts/` | Setup, download and automation |
+| `experiments/` | Local run outputs (not versioned) |
 
-## Requisitos
+## Requirements
 
-Python 3.10+, PyTorch com CUDA e dependências em `requirements.txt`.
+Python 3.10+, PyTorch with CUDA and dependencies listed in `requirements.txt`.
